@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Compressor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <div class="theme-toggle">
+        <button id="themeToggle" aria-label="Toggle theme">
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Image Compressor</h1>
+            <p class="subtitle">Compress your images without losing quality</p>
+        </header>
+
+        <div class="app-container">
+            <div id="drop-area">
+                <div class="drop-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <p>Drag & Drop your images here</p>
+                <p class="small">or</p>
+                <button class="browse-btn">Browse Files</button>
+                <input type="file" id="fileInput" multiple accept="image/*">
+            </div>
+
+            <div class="settings-panel">
+                <h2>Compression Settings</h2>
+                <div id="settings">
+                    <div class="setting-group">
+                        <label for="size">Target Size:</label>
+                        <div class="input-with-select">
+                            <input type="number" id="size" placeholder="Enter size" min="1">
+                            <select id="size-unit">
+                                <option value="KB">KB</option>
+                                <option value="MB">MB</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label for="format-select">Output Format:</label>
+                        <select id="format-select">
+                            <option value="jpg" selected>JPG</option>
+                            <option value="png">PNG</option>
+                            <option value="jpeg">JPEG</option>
+                            <option value="webp">WEBP</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="generateBtn" class="primary-btn">Compress Images</button>
+            </div>
+
+            <div id="progressContainer" hidden>
+                <h3>Compressing...</h3>
+                <div class="progress-wrapper">
+                    <progress id="progressBar" value="0" max="100"></progress>
+                    <span id="progressPercentage">0%</span>
+                </div>
+            </div>
+
+            <div class="files-section">
+                <h2>Selected Files</h2>
+                <ul id="fileList" class="files-list"></ul>
+            </div>
+
+            <div id="downloadContainer">
+                <button id="downloadBtn" hidden class="primary-btn download-btn">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
